@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\Relation;
  * @property ?Group $group
  * @property ?PlayOff $playOff
  * @property ?MatchResult $result
+ * @property ?Team $homeTeam
+ * @property ?Team $awayTeam
  * @property Collection<int, Referee> $referees
  */
 class GameMatch extends Model

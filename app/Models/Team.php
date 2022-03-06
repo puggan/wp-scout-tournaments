@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Relation\UnionRelation;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\Relation;
 
@@ -40,5 +42,26 @@ class Team extends Model
     public function playoffs(): Relation
     {
         return $this->pivotRelation(PlayOff::class, PlayOffTeam::class);
+    }
+
+    public function homeMatches(): HasMany
+    {
+        return $this->hasMany(GameMatch::class, 'home_team_id');
+    }
+
+    public function awayMatches(): HasMany
+    {
+        return $this->hasMany(GameMatch::class, 'away_team_id');
+    }
+
+    public function gameMatches(): UnionRelation
+    {
+        return new UnionRelation(
+            $this,
+            [
+                $this->homeMatches(),
+                $this->awayMatches(),
+            ]
+        );
     }
 }

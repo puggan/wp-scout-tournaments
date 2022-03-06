@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $match_time DATETIME NOT NULL,
  * @property MatchStatus $match_status ENUM ('QUEUE', 'STARTED', 'PLAYED') NULL
  * @property GameMatch $gameMatch
+ * @property Field $field
  */
 class MatchTime extends Model
 {
@@ -21,6 +22,11 @@ class MatchTime extends Model
     protected $casts = [
         'match_status' => MatchStatus::class,
     ];
+
+    public function field(): BelongsTo
+    {
+        return $this->belongsTo(Field::class);
+    }
 
     public function gameMatch(): BelongsTo
     {
