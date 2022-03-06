@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 /**
  * @property int $referee_id BIGINT UNSIGNED AUTO_INCREMENT
- * @property string $referee_code VARCHAR(10) NULL,
+ * @property ?string $referee_code VARCHAR(10) NULL,
  * @property string $referee_name VARCHAR(200) NOT NULL,
  * @property Collection<int, GameMatch> $gameMatches
  * @property Collection<int, MatchResult> $results
