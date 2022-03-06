@@ -14,6 +14,6 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  */
 class PlayOffTeam extends Pivot
 {
-    protected $table = 'game_playoffs_team';
+    protected $table = 'game_playoffs_teams';
     protected $primaryKey = 'playoffs_team_id';
 }
