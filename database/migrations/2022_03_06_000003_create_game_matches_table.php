@@ -23,9 +23,9 @@ return new class extends Migration
             $table->foreignId('match_type_id')->nullable();
             $table->foreignId('home_team_id')->nullable()->constrained('game_teams', 'team_id');
             $table->foreignId('away_team_id')->nullable()->constrained('game_teams', 'team_id');
-            $table->string('home_team_description');
-            $table->string('away_team_description');
-            $table->string('match_display_name');
+            $table->string('home_team_description')->nullable();
+            $table->string('away_team_description')->nullable();
+            $table->string('match_display_name')->nullable();
         });
     }
 
