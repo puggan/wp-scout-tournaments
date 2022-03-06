@@ -53,7 +53,7 @@ class GameMatch extends Model
 
         $relation->addFilter(
             static function (Collection $models) {
-                return $models->where('match_type', '=', MatchType::Group->value);
+                return $models->where('match_type', '=', MatchType::Group);
             }
         );
 
@@ -66,7 +66,7 @@ class GameMatch extends Model
 
         $relation->addFilter(
             static function (Collection $models) {
-                return $models->where('match_type', '=', MatchType::PlayOff->value);
+                return $models->where('match_type', '=', MatchType::PlayOff);
             }
         );
 
