@@ -18,11 +18,19 @@ use Illuminate\Database\Eloquent\Relations\Relation;
  * @property ?Group $group
  * @property ?TeamClass $teamClass
  * @property Collection<int, PlayOff> $playoffs
+ * @property Collection<int, GameMatch> $homeMatches
+ * @property Collection<int, GameMatch> $awayMatches
+ * @property Collection<int, GameMatch> $gameMatches
  */
 class Team extends Model
 {
     protected $table = 'game_teams';
     protected $primaryKey = 'team_id';
+
+    public function getClassAttribute()
+    {
+        return $this->teamClass;
+    }
 
     public function teamClass(): BelongsTo
     {
@@ -52,6 +60,11 @@ class Team extends Model
     public function awayMatches(): HasMany
     {
         return $this->hasMany(GameMatch::class, 'away_team_id');
+    }
+
+    public function getMatchesAttribute()
+    {
+        return $this->gameMatches;
     }
 
     public function gameMatches(): UnionRelation

@@ -20,9 +20,19 @@ class Group extends Model
     protected $primaryKey = 'group_id';
     public $timestamps = false;
 
+    public function getClassAttribute()
+    {
+        return $this->teamClass;
+    }
+
     public function teamClass(): BelongsTo
     {
         return $this->belongsTo(TeamClass::class);
+    }
+
+    public function getMatchesAttribute()
+    {
+        return $this->gameMatches;
     }
 
     public function gameMatches(): HasMany

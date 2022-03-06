@@ -22,6 +22,17 @@ class MatchResult extends Model
         'done' => 'boolean',
     ];
 
+    protected $attributes = [
+        'home_goals' => 0,
+        'away_goals' => 0,
+        'done' => false,
+    ];
+
+    public function getMatchAttribute()
+    {
+        return $this->gameMatch;
+    }
+
     public function gameMatch(): BelongsTo
     {
         return $this->belongsTo(GameMatch::class);

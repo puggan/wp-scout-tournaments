@@ -19,6 +19,11 @@ class Referee extends Model
     protected $table = 'game_referees';
     protected $primaryKey = 'referee_id';
 
+    public function getMatchesAttribute()
+    {
+        return $this->gameMatches;
+    }
+
     public function gameMatches(): Relation
     {
         return $this->pivotRelation(GameMatch::class, MatchReferee::class);

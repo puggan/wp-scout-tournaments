@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
  * @property int $team_count BIGINT UNSIGNED NOT NULL
  * @property TeamClass $teamClass
  * @property Collection<int, Team> $teams
+ * @property Collection<int, GameMatch> $gameMatches
  */
 class PlayOff extends Model
 {
@@ -23,9 +24,19 @@ class PlayOff extends Model
     protected $primaryKey = 'playoff_id';
     public $timestamps = false;
 
+    public function getClassAttribute()
+    {
+        return $this->teamClass;
+    }
+
     public function teamClass(): BelongsTo
     {
         return $this->belongsTo(TeamClass::class);
+    }
+
+    public function getMatchesAttribute()
+    {
+        return $this->gameMatches;
     }
 
     public function gameMatches(): HasMany

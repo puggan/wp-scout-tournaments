@@ -19,6 +19,10 @@ class MatchTime extends Model
     protected $primaryKey = 'match_id';
     public $incrementing = false;
 
+    protected $attributes = [
+        'match_status' => MatchStatus::Queue,
+    ];
+
     protected $casts = [
         'match_status' => MatchStatus::class,
     ];
@@ -26,6 +30,11 @@ class MatchTime extends Model
     public function field(): BelongsTo
     {
         return $this->belongsTo(Field::class);
+    }
+
+    public function getMatchAttribute()
+    {
+        return $this->gameMatch;
     }
 
     public function gameMatch(): BelongsTo
