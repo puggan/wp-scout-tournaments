@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 /**
  * @property int $break_id BIGINT UNSIGNED AUTO_INCREMENT
@@ -18,14 +18,17 @@ class GameBreak extends Model
 {
     protected $table = 'game_breaks';
     protected $primaryKey = 'break_id';
-    public $timestamps = false;
 
     protected $casts = [
         'break_hidden' => 'bool',
     ];
 
-    public function fields(): HasManyThrough
+    protected $attributes = [
+        'break_hidden' => false,
+    ];
+
+    public function fields(): Relation
     {
-        return $this->hasManyThrough(Field::class, FieldBreak::class);
+        return $this->pivotRelation(Field::class, FieldBreak::class);
     }
 }

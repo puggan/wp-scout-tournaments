@@ -4,10 +4,10 @@ namespace App\Models;
 
 use App\Enum\MatchType;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 /**
  * @property int $playoff_id BIGINT UNSIGNED AUTO_INCREMENT
@@ -25,7 +25,7 @@ class PlayOff extends Model
 
     public function teamClass(): BelongsTo
     {
-        return $this->belongsTo(TeamClass::class, 'class_id');
+        return $this->belongsTo(TeamClass::class);
     }
 
     public function gameMatches(): HasMany
@@ -35,8 +35,8 @@ class PlayOff extends Model
         return $relation;
     }
 
-    public function teams(): HasManyThrough
+    public function teams(): Relation
     {
-        return $this->hasManyThrough(Team::class, PlayOffTeam::class);
+        return $this->pivotRelation(Team::class, PlayOffTeam::class);
     }
 }

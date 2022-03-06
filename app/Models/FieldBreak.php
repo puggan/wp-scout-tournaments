@@ -13,4 +13,5 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 class FieldBreak extends Pivot
 {
     protected $table = 'game_field_breaks';
+    public $timestamps = false;
 }

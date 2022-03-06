@@ -4,8 +4,6 @@ namespace App\Models;
 
 use App\Enum\MatchType;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -24,7 +22,7 @@ class Group extends Model
 
     public function teamClass(): BelongsTo
     {
-        return $this->belongsTo(TeamClass::class, 'class_id');
+        return $this->belongsTo(TeamClass::class);
     }
 
     public function gameMatches(): HasMany

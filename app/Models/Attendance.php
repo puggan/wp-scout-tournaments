@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -15,10 +14,9 @@ class Attendance extends Model
     protected $table = 'game_attendance';
     protected $primaryKey = 'team_id';
     public $incrementing = false;
-    public $timestamps = false;
 
     public function team(): BelongsTo
     {
-        return $this->belongsTo(Team::class, 'team_id');
+        return $this->belongsTo(Team::class);
     }
 }

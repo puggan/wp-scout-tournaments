@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 /**
  * @property int $referee_id BIGINT UNSIGNED AUTO_INCREMENT
@@ -17,16 +17,15 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 class Referee extends Model
 {
     protected $table = 'game_referees';
-    public $timestamps = false;
     protected $primaryKey = 'referee_id';
 
-    public function gameMatches(): HasManyThrough
+    public function gameMatches(): Relation
     {
-        return $this->hasManyThrough(GameMatch::class, MatchReferee::class);
+        return $this->pivotRelation(GameMatch::class, MatchReferee::class);
     }
 
     public function results(): HasMany
     {
-        return $this->hasMany(MatchResult::class, 'referee_id');
+        return $this->hasMany(MatchResult::class);
     }
 }

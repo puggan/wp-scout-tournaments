@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enum\MatchStatus;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -18,7 +17,6 @@ class MatchTime extends Model
     protected $table = 'game_match_time';
     protected $primaryKey = 'match_id';
     public $incrementing = false;
-    public $timestamps = false;
 
     protected $casts = [
         'match_status' => MatchStatus::class,
@@ -26,6 +24,6 @@ class MatchTime extends Model
 
     public function gameMatch(): BelongsTo
     {
-        return $this->belongsTo(GameMatch::class, 'match_id', 'match_id');
+        return $this->belongsTo(GameMatch::class);
     }
 }

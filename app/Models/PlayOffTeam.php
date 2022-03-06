@@ -16,4 +16,10 @@ class PlayOffTeam extends Pivot
 {
     protected $table = 'game_playoffs_teams';
     protected $primaryKey = 'playoffs_team_id';
+    public $timestamps = false;
+
+    protected $attributes = [
+        'playoffs_team_id' => null,
+        'playoffs_team_position' => null,
+    ];
 }

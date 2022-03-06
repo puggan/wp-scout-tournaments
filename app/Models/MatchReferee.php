@@ -13,4 +13,5 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 class MatchReferee extends Pivot
 {
     protected $table = 'game_match_referees';
+    public $timestamps = false;
 }

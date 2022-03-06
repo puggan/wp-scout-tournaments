@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -19,18 +18,17 @@ class MatchResult extends Model
     protected $table = 'game_results';
     protected $primaryKey = 'match_id';
     public $incrementing = false;
-    public $timestamps = false;
     protected $casts = [
         'done' => 'boolean',
     ];
 
     public function gameMatch(): BelongsTo
     {
-        return $this->belongsTo(GameMatch::class, 'match_id');
+        return $this->belongsTo(GameMatch::class);
     }
 
     public function referee(): BelongsTo
     {
-        return $this->belongsTo(Referee::class, 'referee_id');
+        return $this->belongsTo(Referee::class);
     }
 }

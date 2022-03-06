@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -17,20 +16,19 @@ class TeamClass extends Model
 {
     protected $table = 'game_classes';
     protected $primaryKey = 'class_id';
-    public $timestamps = false;
 
     public function groups(): HasMany
     {
-        return $this->hasMany(Group::class, 'class_id');
+        return $this->hasMany(Group::class);
     }
 
     public function playOffs(): HasMany
     {
-        return $this->hasMany(PlayOff::class, 'class_id');
+        return $this->hasMany(PlayOff::class);
     }
 
     public function teams(): HasMany
     {
-        return $this->hasMany(Team::class, 'class_id');
+        return $this->hasMany(Team::class);
     }
 }

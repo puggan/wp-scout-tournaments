@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 /**
  * @property int $team_id BIGINT UNSIGNED AUTO_INCREMENT
@@ -21,25 +21,24 @@ class Team extends Model
 {
     protected $table = 'game_teams';
     protected $primaryKey = 'team_id';
-    public $timestamps = false;
 
     public function teamClass(): BelongsTo
     {
-        return $this->belongsTo(TeamClass::class, 'class_id');
+        return $this->belongsTo(TeamClass::class);
     }
 
     public function group(): BelongsTo
     {
-        return $this->belongsTo(Group::class, 'group_id');
+        return $this->belongsTo(Group::class);
     }
 
     public function attendance(): BelongsTo
     {
-        return $this->belongsTo(Attendance::class, 'team_id');
+        return $this->belongsTo(Attendance::class);
     }
 
-    public function playoffs(): HasManyThrough
+    public function playoffs(): Relation
     {
-        return $this->hasManyThrough(PlayOff::class, PlayOffTeam::class);
+        return $this->pivotRelation(PlayOff::class, PlayOffTeam::class);
     }
 }

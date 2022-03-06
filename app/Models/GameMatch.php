@@ -5,9 +5,9 @@ namespace App\Models;
 use App\Enum\MatchType;
 use App\Relation\BelongsToFiltered;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 /**
  * @property int $match_id BIGINT UNSIGNED AUTO_INCREMENT
@@ -27,7 +27,6 @@ class GameMatch extends Model
 {
     protected $table = 'game_matches';
     protected $primaryKey = 'match_id';
-    public $timestamps = false;
 
     protected $casts = [
         'match_type' => MatchType::class,
@@ -45,12 +44,12 @@ class GameMatch extends Model
 
     public function result(): BelongsTo
     {
-        return $this->belongsTo(MatchResult::class, 'match_id');
+        return $this->belongsTo(MatchResult::class);
     }
 
     public function group(): BelongsTo
     {
-        $relation = BelongsToFiltered::connect($this, Group::class, 'match_type_id');
+        $relation = $this->belongsToFiltered(Group::class, 'match_type_id');
 
         $relation->addFilter(
             static function (Collection $models) {
@@ -63,7 +62,7 @@ class GameMatch extends Model
 
     public function playOff(): BelongsTo
     {
-        $relation = BelongsToFiltered::connect($this, PlayOff::class, 'match_type_id');
+        $relation = $this->belongsToFiltered(PlayOff::class, 'match_type_id');
 
         $relation->addFilter(
             static function (Collection $models) {
@@ -74,9 +73,8 @@ class GameMatch extends Model
         return $relation;
     }
 
-    public function referees(): HasManyThrough
+    public function referees(): Relation
     {
-        return $this->hasManyThrough(Referee::class, MatchReferee::class);
+        return $this->pivotRelation(Referee::class, MatchReferee::class);
     }
-
 }
