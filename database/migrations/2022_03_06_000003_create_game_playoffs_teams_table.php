@@ -18,7 +18,7 @@ return new class extends Migration
         /** @see PlayOffTeam */
         $builder->create('game_playoffs_teams', function (Blueprint $table) {
             $table->id('playoffs_team_id');
-            $table->foreignId('class_id')->constrained('game_fields', 'field_id');
+            $table->foreignId('playoff_id')->constrained('game_playoffs', 'playoff_id');
             $table->unsignedInteger('playoffs_team_position');
             $table->foreignId('team_id')->nullable()->constrained('game_teams', 'team_id');
         });
