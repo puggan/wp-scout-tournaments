@@ -1,0 +1,66 @@
+{
+  "name": "puggan/ibn23",
+  "description": "IBN 2023",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Puggan",
+      "email": "puggan@sundragon.se"
+    }
+  ],
+  "require": {
+    "oomphinc/composer-installers-extender": "^2.0.1",
+    "puggan/wp-scout-tournaments": "^2022.0",
+    "spiroab/isimo_wp": "^1.1.8",
+    "spiroab/spiro_wp_settings": "^1.0.2",
+    "spiroab/wordpress": "^6.1.1",
+    "spiroab/wp_version_tracker": "^1.0.0",
+    "wpackagist-plugin/normalizer": "^1.0.0",
+    "wpackagist-plugin/post-types-order": "^1.9.9",
+    "wpackagist-plugin/regenerate-thumbnails": "^3.1.5",
+    "wpackagist-plugin/svg-support": "^2.5.5",
+    "wpackagist-plugin/which-template-file": "^4.6.0",
+    "wpackagist-plugin/wordpress-importer": "^0.8",
+    "wpackagist-plugin/wordpress-seo": "^20.1",
+    "wpackagist-plugin/wp-mail-smtp": "^3.7.0"
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://raw.githubusercontent.com/puggan/composer-repo/master/packages.json"
+    },
+    {
+      "type": "composer",
+      "url": "https://wpackagist.org"
+    }
+  ],
+  "extra": {
+    "installer-types": [
+      "wordpress-core"
+    ],
+    "installer-paths": {
+      "wp/": [
+        "type:wordpress-core"
+      ],
+      "content/plugins/{$name}/": [
+        "type:wordpress-plugin"
+      ],
+      "content/themes/{$name}/": [
+        "type:wordpress-theme"
+      ]
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "composer/installers": true,
+      "oomphinc/composer-installers-extender": true
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "@php composer_wp_plugins_to_git_ignore.php"
+    ]
+  }
+}
